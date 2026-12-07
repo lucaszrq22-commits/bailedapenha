@@ -1,0 +1,1342 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baile Da Penha - Loja Oficial</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Montserrat & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#090a0f',
+                        darkCard: '#11131d',
+                        darkSurface: '#181b28',
+                        neonBlue: '#3b82f6',
+                        neonRed: '#ef4444',
+                        vipGold: '#f59e0b',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #090a0f;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090a0f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2437;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+
+        /* Neon Glow Effects */
+        .glow-blue {
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.25);
+        }
+        .glow-gold {
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.25);
+        }
+        .glow-red {
+            box-shadow: 0 0 25px rgba(239, 68, 68, 0.25);
+        }
+
+        .hero-grid {
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 80% 25%, rgba(239, 68, 68, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 50% 80%, rgba(245, 158, 11, 0.10) 0%, transparent 50%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        .glass-nav {
+            background: rgba(9, 10, 15, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        /* Modal & Drawer Transitions */
+        .drawer-overlay {
+            transition: opacity 0.3s ease;
+        }
+        .drawer-panel {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-neonBlue selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- 1. NAVBAR FIXA -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo / Nome -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-neonBlue via-indigo-600 to-neonRed p-[2px] shadow-lg group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full bg-darkBg rounded-[10px] flex items-center justify-center">
+                            <i class="fa-solid fa-crown text-vipGold text-lg"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="font-display font-black text-base sm:text-lg tracking-wider uppercase block leading-none text-white">
+                            Baile Da <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonBlue via-vipGold to-neonRed">Penha</span>
+                        </span>
+                        <span class="text-[11px] font-semibold tracking-widest uppercase text-gray-400">Loja Oficial</span>
+                    </div>
+                </a>
+
+                <!-- Links Desktop -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
+                    <a href="#inicio" class="hover:text-white transition-colors">Início</a>
+                    <a href="#loja" onclick="filterProducts('staff')" class="hover:text-vipGold transition-colors">Cargos / Staff</a>
+                    <a href="#loja" onclick="filterProducts('personalizados')" class="hover:text-neonBlue transition-colors">Personalizados</a>
+                    <a href="#loja" onclick="filterProducts('servicos')" class="hover:text-neonRed transition-colors">Unban & Serviços</a>
+                    <a href="#regras" class="hover:text-white transition-colors">Regras & FAQ</a>
+                </nav>
+
+                <!-- Ações Direita -->
+                <div class="flex items-center gap-3">
+                    <!-- Botão Discord -->
+                    <a href="https://discord.com" target="_blank" rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#5865F2]/15 hover:bg-[#5865F2] text-[#7983f5] hover:text-white border border-[#5865F2]/30 text-sm font-semibold transition-all">
+                        <i class="fa-brands fa-discord text-base"></i>
+                        <span>Discord</span>
+                    </a>
+
+                    <!-- Botão Carrinho -->
+                    <button onclick="toggleCart(true)" aria-label="Abrir carrinho"
+                            class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-darkSurface hover:bg-white/10 border border-white/10 text-white text-sm font-semibold transition-all">
+                        <i class="fa-solid fa-cart-shopping text-vipGold"></i>
+                        <span class="hidden sm:inline">Carrinho</span>
+                        <span id="cart-badge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-extrabold rounded-full bg-neonRed text-white">
+                            0
+                        </span>
+                    </button>
+
+                    <!-- Menu Mobile -->
+                    <button onclick="toggleMobileMenu()" aria-label="Menu"
+                            class="md:hidden p-2.5 rounded-xl bg-darkSurface border border-white/10 text-gray-300 hover:text-white">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-darkCard border-b border-white/10 px-4 pt-3 pb-5 space-y-2">
+            <a href="#inicio" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-gray-200 hover:bg-white/5 font-medium">Início</a>
+            <a href="#loja" onclick="filterProducts('staff'); toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-vipGold hover:bg-white/5 font-medium">Cargos / Staff</a>
+            <a href="#loja" onclick="filterProducts('personalizados'); toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-neonBlue hover:bg-white/5 font-medium">Personalizados</a>
+            <a href="#loja" onclick="filterProducts('servicos'); toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-neonRed hover:bg-white/5 font-medium">Serviços / Unban</a>
+            <a href="#regras" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-gray-200 hover:bg-white/5 font-medium">Regras & FAQ</a>
+            <a href="https://discord.com" target="_blank" rel="noopener noreferrer"
+               class="flex items-center justify-center gap-2 w-full mt-2 px-4 py-3 rounded-xl bg-[#5865F2] text-white font-semibold">
+                <i class="fa-brands fa-discord"></i> Entrar no Discord Oficial
+            </a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION IMPACTANTE -->
+    <section id="inicio" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 hero-grid border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Coluna Esquerda -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <!-- Status do Servidor Online -->
+                    <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-darkCard border border-white/10 mb-6 shadow-md">
+                        <span class="relative flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                        </span>
+                        <span class="text-xs sm:text-sm font-semibold text-gray-200">
+                            SERVIDOR ONLINE • <span class="text-emerald-400 font-bold">248/300 Jogadores</span> na Cidade
+                        </span>
+                        <button onclick="copyServerIP()" class="text-xs px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-neonBlue font-bold transition">
+                            Copiar IP
+                        </button>
+                    </div>
+
+                    <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-[1.08] uppercase">
+                        BAILE DA PENHA <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonBlue via-vipGold to-neonRed">
+                            LOJA OFICIAL
+                        </span>
+                    </h1>
+
+                    <p class="mt-6 text-base sm:text-lg text-gray-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Domine a cena do Baile Funk e conquiste seu espaço no servidor. Garanta <strong class="text-white">Cargos da Staff</strong>, registro oficial de <strong class="text-white">Equipe</strong>, <strong class="text-white">Parede Design</strong>, <strong class="text-white">Arma Personalizada</strong> e <strong class="text-white">Unban</strong> com entrega rápida via PIX.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#loja"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-neonBlue to-blue-600 hover:from-blue-500 hover:to-blue-700 text-white font-display font-extrabold text-sm uppercase tracking-wider shadow-lg glow-blue transition-all hover:-translate-y-0.5">
+                            <i class="fa-solid fa-gem text-vipGold"></i>
+                            Ver Catálogo Oficial
+                        </a>
+                        <a href="#regras"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-darkCard hover:bg-darkSurface border border-white/10 text-gray-200 font-semibold text-sm transition-all">
+                            <i class="fa-solid fa-bolt text-vipGold"></i>
+                            Como funciona a entrega?
+                        </a>
+                    </div>
+
+                    <!-- Selos de Confiança -->
+                    <div class="mt-10 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 pt-6 border-t border-white/10">
+                        <div>
+                            <p class="font-display font-black text-xl sm:text-2xl text-white">100%</p>
+                            <p class="text-xs text-gray-400">Entrega Automática</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-black text-xl sm:text-2xl text-vipGold">PIX</p>
+                            <p class="text-xs text-gray-400">Aprovação Imediata</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-black text-xl sm:text-2xl text-neonBlue">24/7</p>
+                            <p class="text-xs text-gray-400">Suporte no Discord</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Card Destaque Visual -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl bg-gradient-to-b from-darkSurface to-darkCard border border-vipGold/30 p-6 sm:p-8 glow-gold animate-float">
+                        <div class="absolute -top-3.5 right-6 px-4 py-1 rounded-full bg-gradient-to-r from-vipGold to-amber-600 text-darkBg font-display font-black text-xs uppercase tracking-wider shadow-md">
+                            Cargo Máximo
+                        </div>
+
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-16 h-16 rounded-2xl bg-vipGold/15 border border-vipGold/40 flex items-center justify-center text-vipGold text-3xl">
+                                <i class="fa-solid fa-crown"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-widest text-vipGold">Cargos / Staff</span>
+                                <h2 class="font-display font-black text-2xl text-white">HEADADMIN</h2>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-gray-300 mb-6">
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-vipGold"></i>
+                                <span>Permissões administrativas máximas e gestão geral</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-vipGold"></i>
+                                <span>Comandos exclusivos de moderação e eventos</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-vipGold"></i>
+                                <span>Tag <strong class="text-white">[HEADADMIN]</strong> em destaque no servidor e Discord</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-vipGold"></i>
+                                <span>Suporte prioritário direto com a direção do Baile</span>
+                            </li>
+                        </ul>
+
+                        <div class="p-4 rounded-2xl bg-darkBg/80 border border-white/5 flex items-center justify-between gap-4">
+                            <div>
+                                <span class="text-xs text-gray-400 block">Valor Único</span>
+                                <span class="font-display font-black text-2xl sm:text-3xl text-white">R$ 120,00</span>
+                            </div>
+                            <button onclick="addToCart('headadmin')"
+                                    class="px-5 py-3.5 rounded-xl bg-vipGold hover:bg-amber-400 text-darkBg font-display font-black text-xs sm:text-sm uppercase tracking-wider transition-all shadow-lg">
+                                Adquirir Agora
+                            </button>
+                        </div>
+
+                        <!-- Cupom Banner -->
+                        <div class="mt-4 text-center">
+                            <p class="text-xs text-gray-400">
+                                Use o cupom <button onclick="applyPromoShortcut()" class="px-2 py-0.5 rounded bg-neonRed/20 text-neonRed font-bold border border-neonRed/30 hover:bg-neonRed hover:text-white transition">PENHA10</button> para ganhar 10% OFF!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3 & 4. CATÁLOGO COM FILTROS INTERATIVOS E GRADE DE PRODUTOS -->
+    <section id="loja" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Cabeçalho da Seção -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-neonBlue">Catálogo Oficial</span>
+                <h2 class="font-display font-black text-3xl sm:text-4xl text-white uppercase mt-1">
+                    Escolha seus Benefícios
+                </h2>
+            </div>
+
+            <!-- Barra de Busca -->
+            <div class="relative w-full md:w-72">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                <input id="search-input" type="text" oninput="renderProducts()" placeholder="Buscar cargo, arma, unban..."
+                       class="w-full pl-10 pr-4 py-3 rounded-xl bg-darkCard border border-white/10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-neonBlue transition">
+            </div>
+        </div>
+
+        <!-- Filtros de Categoria Interativos -->
+        <div id="category-filters" class="flex flex-wrap items-center gap-2.5 mb-10">
+            <button data-cat="todos" onclick="filterProducts('todos')"
+                    class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-neonBlue text-white shadow-md">
+                Todos
+            </button>
+            <button data-cat="staff" onclick="filterProducts('staff')"
+                    class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-darkCard text-gray-300 hover:text-white border border-white/10">
+                <i class="fa-solid fa-crown text-vipGold mr-1.5"></i> Cargos / Staff
+            </button>
+            <button data-cat="personalizados" onclick="filterProducts('personalizados')"
+                    class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-darkCard text-gray-300 hover:text-white border border-white/10">
+                <i class="fa-solid fa-wand-magic-sparkles text-neonBlue mr-1.5"></i> Personalizados
+            </button>
+            <button data-cat="servicos" onclick="filterProducts('servicos')"
+                    class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-darkCard text-gray-300 hover:text-white border border-white/10">
+                <i class="fa-solid fa-unlock-keyhole text-neonRed mr-1.5"></i> Serviços / Unban
+            </button>
+        </div>
+
+        <!-- Grade de Produtos -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Renderizado dinamicamente via JS -->
+        </div>
+    </section>
+
+    <!-- 7. SEÇÃO DE FAQ / COMO FUNCIONA A ENTREGA AUTOMÁTICA -->
+    <section id="regras" class="py-20 bg-darkCard/60 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-vipGold">Transparência & Agilidade</span>
+                <h2 class="font-display font-black text-3xl sm:text-4xl text-white uppercase mt-2">
+                    Como Funciona & Regras
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base mt-3">
+                    Entenda como ativar seus benefícios na cidade do Baile da Penha em poucos minutos.
+                </p>
+            </div>
+
+            <!-- Passos da Entrega -->
+            <div class="grid md:grid-cols-3 gap-6 mb-14">
+                <div class="p-6 rounded-2xl bg-darkBg border border-white/10">
+                    <div class="w-12 h-12 rounded-xl bg-neonBlue/15 text-neonBlue flex items-center justify-center font-display font-black text-xl mb-4">1</div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Escolha seus Itens</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Adicione Cargos de Staff, registro de Equipe, Arma Personalizada, Parede Design ou Unban ao seu carrinho.
+                    </p>
+                </div>
+                <div class="p-6 rounded-2xl bg-darkBg border border-white/10">
+                    <div class="w-12 h-12 rounded-xl bg-vipGold/15 text-vipGold flex items-center justify-center font-display font-black text-xl mb-4">2</div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Informe Nickname / ID</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        No carrinho ou checkout, preencha seu <strong class="text-gray-200">Nickname / ID do Discord ou Jogo</strong> para vinculação correta.
+                    </p>
+                </div>
+                <div class="p-6 rounded-2xl bg-darkBg border border-white/10">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-display font-black text-xl mb-4">3</div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Ativação & Personalização</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Após pagar via PIX, cargos e unbans são liberados rapidamente; itens personalizados têm arte alinhada no ticket.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Accordion FAQ -->
+            <div class="max-w-3xl mx-auto space-y-3" id="faq-container">
+                <div class="rounded-2xl bg-darkBg border border-white/10 overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left font-bold text-white hover:text-neonBlue transition">
+                        <span>Como funciona a entrega da Parede Design e Arma Personalizada?</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden px-5 pb-5 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
+                        Após confirmar o pagamento via PIX, abra um ticket no Discord oficial enviando o resumo do pedido junto com a imagem, logo, nome ou referência desejada para nossa equipe configurar no mapa/servidor.
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-darkBg border border-white/10 overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left font-bold text-white hover:text-neonBlue transition">
+                        <span>Como funciona o Unban e quais banimentos são elegíveis?</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden px-5 pb-5 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
+                        O Unban remove o bloqueio da sua conta no servidor/comunidade após análise básica de regras. Casos extremos (como uso comprovado de cheats maliciosos ou ataques ao servidor) passam por avaliação da administração antes da liberação.
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-darkBg border border-white/10 overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left font-bold text-white hover:text-neonBlue transition">
+                        <span>Quais são as regras para Cargos de Staff e Equipe?</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="faq-answer hidden px-5 pb-5 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
+                        Membros com cargos <strong>Mod</strong>, <strong>Admin</strong> ou <strong>HeadAdmin</strong> devem seguir o código de conduta da equipe e não abusar de comandos. O pacote <strong>Equipe</strong> garante o registro oficial da sua tropa/facção com tag e área dedicada.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ COMPLETO -->
+    <footer class="bg-darkBg border-t border-white/10 pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neonBlue to-neonRed flex items-center justify-center text-white">
+                            <i class="fa-solid fa-crown text-vipGold"></i>
+                        </div>
+                        <span class="font-display font-black text-lg uppercase text-white">Baile Da Penha - Loja Oficial</span>
+                    </div>
+                    <p class="text-sm text-gray-400 max-w-md leading-relaxed">
+                        A loja oficial da comunidade Baile da Penha Roleplay. Adquira benefícios exclusivos com segurança, entrega rápida e suporte dedicado 24 horas.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-4">Navegação</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="#inicio" class="hover:text-white transition">Início</a></li>
+                        <li><a href="#loja" onclick="filterProducts('staff')" class="hover:text-vipGold transition">Cargos / Staff</a></li>
+                        <li><a href="#loja" onclick="filterProducts('personalizados')" class="hover:text-neonBlue transition">Personalizados</a></li>
+                        <li><a href="#loja" onclick="filterProducts('servicos')" class="hover:text-neonRed transition">Serviços / Unban</a></li>
+                        <li><a href="#regras" class="hover:text-white transition">Termos & Regras</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-4">Comunidade</h4>
+                    <a href="https://discord.com" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#5865F2] hover:bg-[#4752c4] text-white text-sm font-bold transition w-full justify-center">
+                        <i class="fa-brands fa-discord text-lg"></i>
+                        Discord Oficial
+                    </a>
+                    <p class="text-xs text-gray-500 mt-3">
+                        Precisa de ajuda com seu pedido? Abra um ticket na aba <strong>#suporte-loja</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 text-center sm:text-left">
+                <p>&copy; 2026 Baile Da Penha - Loja Oficial. Todos os direitos reservados.</p>
+                <p>Este servidor não é afiliado ou endossado pela Rockstar Games, Take-Two Interactive ou Cfx.re.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE DETALHES DO PRODUTO -->
+    <div id="product-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-lg rounded-3xl bg-darkCard border border-white/15 p-6 sm:p-8 shadow-2xl">
+            <button onclick="closeProductModal()" aria-label="Fechar detalhes"
+                    class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 text-gray-300 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div id="modal-body">
+                <!-- Preenchido via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. CARRINHO LATERAL (DRAWER) -->
+    <div id="cart-drawer" class="fixed inset-0 z-[80] hidden">
+        <!-- Backdrop -->
+        <div onclick="toggleCart(false)" class="drawer-overlay absolute inset-0 bg-black/75 backdrop-blur-xs"></div>
+
+        <!-- Painel Lateral -->
+        <aside class="drawer-panel absolute top-0 right-0 h-full w-full max-w-md bg-darkCard border-l border-white/10 flex flex-col shadow-2xl">
+            <!-- Header Carrinho -->
+            <div class="p-6 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-bag-shopping text-vipGold text-xl"></i>
+                    <h3 class="font-display font-black text-lg uppercase text-white">Seu Carrinho</h3>
+                </div>
+                <button onclick="toggleCart(false)" aria-label="Fechar carrinho"
+                        class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 text-gray-300 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Lista de Itens -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Renderizado via JS -->
+            </div>
+
+            <!-- Cupom, Identificação & Resumo -->
+            <div class="p-6 bg-darkBg border-t border-white/10 space-y-4">
+                <!-- Campo Nickname / ID no Carrinho -->
+                <div>
+                    <label for="cart-player-id" class="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-1.5">
+                        Nickname / ID (Discord ou Jogo) *
+                    </label>
+                    <input id="cart-player-id" type="text" oninput="syncPlayerIdentifier(this.value)" placeholder="Ex: Bielzinho#1042 ou ID 254"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-darkCard border border-white/10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-neonBlue">
+                </div>
+
+                <!-- Input Cupom -->
+                <div>
+                    <label class="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-1.5">Cupom de Desconto</label>
+                    <div class="flex gap-2">
+                        <input id="coupon-input" type="text" placeholder="Ex: PENHA10"
+                               class="flex-1 px-3.5 py-2.5 rounded-xl bg-darkCard border border-white/10 text-sm text-white uppercase placeholder-gray-500 focus:outline-none focus:border-vipGold">
+                        <button onclick="applyCoupon()"
+                                class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-vipGold hover:text-darkBg text-white text-xs font-bold uppercase transition">
+                            Aplicar
+                        </button>
+                    </div>
+                    <p id="coupon-feedback" class="text-xs mt-1.5 hidden"></p>
+                </div>
+
+                <!-- Valores -->
+                <div class="space-y-1.5 text-sm pt-2 border-t border-white/10">
+                    <div class="flex justify-between text-gray-400">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal">R$ 0,00</span>
+                    </div>
+                    <div id="discount-row" class="hidden justify-between text-emerald-400 font-medium">
+                        <span>Desconto (<span id="applied-coupon-name"></span>)</span>
+                        <span id="cart-discount">- R$ 0,00</span>
+                    </div>
+                    <div class="flex justify-between text-base font-display font-black text-white pt-2">
+                        <span>Total a Pagar</span>
+                        <span id="cart-total" class="text-vipGold">R$ 0,00</span>
+                    </div>
+                </div>
+
+                <button id="checkout-btn" onclick="openCheckoutModal()" disabled
+                        class="w-full py-4 rounded-xl bg-gradient-to-r from-neonBlue to-blue-600 disabled:opacity-40 disabled:cursor-not-allowed hover:from-blue-500 hover:to-blue-700 text-white font-display font-black text-sm uppercase tracking-wider shadow-lg transition">
+                    Finalizar Pedido <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- 6. MODAL DE CHECKOUT / FINALIZAÇÃO -->
+    <div id="checkout-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm overflow-y-auto">
+        <div class="relative w-full max-w-xl rounded-3xl bg-darkCard border border-white/15 p-6 sm:p-8 shadow-2xl my-8">
+            <button onclick="closeCheckoutModal()" aria-label="Fechar checkout"
+                    class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 text-gray-300 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Etapa 1: Formulário do Jogador -->
+            <div id="checkout-step-form">
+                <span class="text-xs font-bold uppercase tracking-widest text-neonBlue">Identificação para Entrega</span>
+                <h3 class="font-display font-black text-2xl text-white uppercase mt-1 mb-5">Dados do Pedido</h3>
+
+                <form id="checkout-form" onsubmit="processCheckout(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-1.5">Nickname / ID do Discord ou Jogo *</label>
+                        <input id="player-id" type="text" required oninput="syncPlayerIdentifier(this.value, true)" placeholder="Ex: Bielzinho#1042 ou ID 254"
+                               class="w-full px-4 py-3 rounded-xl bg-darkBg border border-white/10 text-sm text-white focus:outline-none focus:border-neonBlue">
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Nome no Servidor (Opcional)</label>
+                            <input id="player-name" type="text" placeholder="Ex: MC Bielzinho"
+                                   class="w-full px-4 py-3 rounded-xl bg-darkBg border border-white/10 text-sm text-white focus:outline-none focus:border-neonBlue">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">Observação (Tag / Arte / Motivo)</label>
+                            <input id="player-notes" type="text" placeholder="Ex: Nome da Equipe ou Skin"
+                                   class="w-full px-4 py-3 rounded-xl bg-darkBg border border-white/10 text-sm text-white focus:outline-none focus:border-neonBlue">
+                        </div>
+                    </div>
+
+                    <!-- Método de Pagamento -->
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-300 mb-2">Método de Pagamento *</label>
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="paymentMethod" value="pix" checked class="peer sr-only">
+                                <div class="p-3.5 rounded-xl bg-darkBg border border-white/10 peer-checked:border-emerald-400 peer-checked:bg-emerald-500/10 transition flex items-center gap-3">
+                                    <i class="fa-brands fa-pix text-emerald-400 text-xl"></i>
+                                    <div>
+                                        <p class="text-sm font-bold text-white">PIX Instantâneo</p>
+                                        <p class="text-[11px] text-gray-400">Copia e Cola automático</p>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="cursor-pointer">
+                                <input type="radio" name="paymentMethod" value="discord" class="peer sr-only">
+                                <div class="p-3.5 rounded-xl bg-darkBg border border-white/10 peer-checked:border-[#5865F2] peer-checked:bg-[#5865F2]/15 transition flex items-center gap-3">
+                                    <i class="fa-brands fa-discord text-[#7983f5] text-xl"></i>
+                                    <div>
+                                        <p class="text-sm font-bold text-white">Ticket Discord</p>
+                                        <p class="text-[11px] text-gray-400">Gerar resumo para envio</p>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Resumo Compacto -->
+                    <div class="p-4 rounded-2xl bg-darkBg border border-white/10 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-gray-400">Valor Final do Pedido</p>
+                            <p id="checkout-summary-items" class="text-xs text-gray-300 mt-0.5"></p>
+                        </div>
+                        <span id="checkout-summary-total" class="font-display font-black text-xl text-vipGold">R$ 0,00</span>
+                    </div>
+
+                    <button type="submit"
+                            class="w-full py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-darkBg font-display font-black text-sm uppercase tracking-wider shadow-lg transition">
+                        Gerar Pagamento Agora
+                    </button>
+                </form>
+            </div>
+
+            <!-- Etapa 2: Confirmação / PIX Copia e Cola / Resumo Discord -->
+            <div id="checkout-step-payment" class="hidden space-y-5">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-check-double"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Pedido Gerado #<span id="order-number"></span></span>
+                        <h3 class="font-display font-black text-xl text-white uppercase">Finalize seu Pagamento</h3>
+                    </div>
+                </div>
+
+                <!-- Bloco PIX -->
+                <div id="pix-payment-box" class="p-5 rounded-2xl bg-darkBg border border-emerald-500/30 space-y-4">
+                    <div class="flex flex-col sm:flex-row items-center gap-5">
+                        <!-- QR Code SVG Estilizado -->
+                        <div class="w-32 h-32 shrink-0 bg-white p-2.5 rounded-xl flex items-center justify-center">
+                            <svg viewBox="0 0 100 100" class="w-full h-full text-darkBg fill-current">
+                                <rect x="5" y="5" width="25" height="25" rx="3"/>
+                                <rect x="10" y="10" width="15" height="15" fill="white"/>
+                                <rect x="13" y="13" width="9" height="9"/>
+                                <rect x="70" y="5" width="25" height="25" rx="3"/>
+                                <rect x="75" y="10" width="15" height="15" fill="white"/>
+                                <rect x="78" y="13" width="9" height="9"/>
+                                <rect x="5" y="70" width="25" height="25" rx="3"/>
+                                <rect x="10" y="75" width="15" height="15" fill="white"/>
+                                <rect x="13" y="78" width="9" height="9"/>
+                                <rect x="38" y="10" width="8" height="8"/>
+                                <rect x="52" y="15" width="10" height="10"/>
+                                <rect x="38" y="38" width="24" height="24" rx="4"/>
+                                <rect x="44" y="44" width="12" height="12" fill="white"/>
+                                <rect x="10" y="40" width="14" height="8"/>
+                                <rect x="72" y="42" width="18" height="10"/>
+                                <rect x="40" y="72" width="12" height="18"/>
+                                <rect x="65" y="68" width="25" height="22"/>
+                            </svg>
+                        </div>
+                        <div class="text-center sm:text-left">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 text-xs font-bold">Chave PIX Oficial</span>
+                            <p class="text-sm text-gray-300 mt-2">
+                                Escaneie o QR Code ou copie o código PIX abaixo no aplicativo do seu banco:
+                            </p>
+                            <p class="font-display font-black text-lg text-white mt-1" id="pix-amount-label">R$ 0,00</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-[11px] font-semibold uppercase text-gray-400 block mb-1">PIX Copia e Cola</label>
+                        <div class="flex gap-2">
+                            <input id="pix-code-input" type="text" readonly
+                                   class="flex-1 px-3 py-2.5 rounded-xl bg-darkCard border border-white/10 text-xs text-gray-300 font-mono">
+                            <button onclick="copyTextFromInput('pix-code-input', 'Código PIX copiado!')"
+                                    class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-darkBg font-bold text-xs uppercase transition shrink-0">
+                                Copiar PIX
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumo Completo para Ticket / Comprovante -->
+                <div class="p-4 rounded-2xl bg-darkBg border border-white/10 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase text-gray-400">Resumo do Pedido (Para Discord)</span>
+                        <button onclick="copyOrderSummary()" class="text-xs text-neonBlue hover:underline font-semibold">
+                            <i class="fa-regular fa-copy mr-1"></i>Copiar Resumo
+                        </button>
+                    </div>
+                    <pre id="order-receipt-text" class="text-xs text-gray-300 whitespace-pre-wrap font-mono bg-darkCard p-3 rounded-xl border border-white/5"></pre>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a href="https://discord.com" target="_blank" rel="noopener noreferrer"
+                       class="flex-1 py-3.5 px-4 rounded-xl bg-[#5865F2] hover:bg-[#4752c4] text-white font-bold text-xs uppercase tracking-wider text-center transition">
+                        <i class="fa-brands fa-discord mr-1.5"></i> Confirmar / Enviar no Discord
+                    </a>
+                    <button onclick="finishAndResetCart()"
+                            class="py-3.5 px-5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase transition">
+                        Concluir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT DA LOJA -->
+    <script>
+        // Banco de Dados Oficial de Produtos
+        const PRODUCTS = [
+            {
+                id: 'unban',
+                category: 'servicos',
+                categoryLabel: 'Serviços / Unban',
+                badge: 'Liberação Rápida',
+                badgeColor: 'bg-neonRed text-white',
+                icon: 'fa-solid fa-unlock-keyhole',
+                accentColor: 'text-neonRed',
+                title: 'Unban',
+                price: 20.00,
+                shortDesc: 'Remoção de banimento da conta no servidor/comunidade após análise básica de regras. Entrega rápida via ticket.',
+                features: [
+                    'Remoção de banimento da conta no servidor',
+                    'Análise básica e ágil da situação',
+                    'Atendimento prioritário via ticket no Discord',
+                    'Retorno imediato ao baile após aprovação'
+                ],
+                fullDesc: 'Remoção de banimento da conta no servidor/comunidade após análise básica de regras. Entrega rápida via ticket oficial no Discord da Baile da Penha.'
+            },
+            {
+                id: 'headadmin',
+                category: 'staff',
+                categoryLabel: 'Cargos / Staff',
+                badge: 'Cargo Máximo',
+                badgeColor: 'bg-vipGold text-darkBg',
+                icon: 'fa-solid fa-crown',
+                accentColor: 'text-vipGold',
+                title: 'HeadAdmin',
+                price: 120.00,
+                shortDesc: 'Cargo máximo administrativo com permissões avançadas de gestão, moderação geral, comandos exclusivos e destaque na equipe.',
+                features: [
+                    'Permissões administrativas máximas de gestão',
+                    'Acesso completo à moderação geral e comandos exclusivos',
+                    'Tag [HEADADMIN] e destaque máximo na equipe',
+                    'Canal direto com a fundação do servidor'
+                ],
+                fullDesc: 'Cargo máximo administrativo com permissões avançadas de gestão, moderação geral, comandos exclusivos e destaque na equipe da Baile da Penha.'
+            },
+            {
+                id: 'admin',
+                category: 'staff',
+                categoryLabel: 'Cargos / Staff',
+                badge: 'Administração',
+                badgeColor: 'bg-neonBlue text-white',
+                icon: 'fa-solid fa-shield-halved',
+                accentColor: 'text-neonBlue',
+                title: 'Admin',
+                price: 60.00,
+                shortDesc: 'Cargo de Administração com acesso a comandos de moderação avançada, suporte a eventos e tag exclusiva no servidor.',
+                features: [
+                    'Comandos de moderação avançada no servidor',
+                    'Permissão para organizar e apoiar eventos do baile',
+                    'Tag exclusiva [ADMIN] no jogo e no Discord',
+                    'Acesso aos canais internos da administração'
+                ],
+                fullDesc: 'Cargo de Administração com acesso a comandos de moderação avançada, suporte a eventos e tag exclusiva no servidor Baile da Penha.'
+            },
+            {
+                id: 'mod',
+                category: 'staff',
+                categoryLabel: 'Cargos / Staff',
+                badge: 'Moderação',
+                badgeColor: 'bg-indigo-500 text-white',
+                icon: 'fa-solid fa-user-shield',
+                accentColor: 'text-indigo-400',
+                title: 'Mod',
+                price: 30.00,
+                shortDesc: 'Cargo de Moderador para auxiliar na organização do servidor, atendimento de tickets e manutenção da ordem no chat e no jogo.',
+                features: [
+                    'Auxílio na organização geral do servidor',
+                    'Permissão para atendimento de tickets no Discord',
+                    'Comandos de moderação para manter a ordem no chat e no jogo',
+                    'Tag oficial [MOD] na comunidade'
+                ],
+                fullDesc: 'Cargo de Moderador para auxiliar na organização do servidor, atendimento de tickets e manutenção da ordem no chat e no jogo.'
+            },
+            {
+                id: 'parede-design',
+                category: 'personalizados',
+                categoryLabel: 'Personalizados',
+                badge: 'Sob Encomenda',
+                badgeColor: 'bg-neonBlue text-white',
+                icon: 'fa-solid fa-palette',
+                accentColor: 'text-neonBlue',
+                title: 'Parede Design',
+                price: 30.00,
+                shortDesc: 'Arte/parede personalizada exclusiva dentro do mapa/baile com sua logo, nome ou identidade visual sob encomenda.',
+                features: [
+                    'Arte exclusiva aplicada dentro do mapa/baile',
+                    'Personalização com sua logo, nome ou identidade visual',
+                    'Produzida sob encomenda pela equipe de design',
+                    'Destaque visual permanente no ponto escolhido'
+                ],
+                fullDesc: 'Arte/parede personalizada exclusiva dentro do mapa/baile com sua logo, nome ou identidade visual sob encomenda para marcar presença no servidor.'
+            },
+            {
+                id: 'arma-personalizada',
+                category: 'personalizados',
+                categoryLabel: 'Personalizados',
+                badge: 'Exclusivo',
+                badgeColor: 'bg-vipGold text-darkBg',
+                icon: 'fa-solid fa-crosshairs',
+                accentColor: 'text-vipGold',
+                title: 'Arma Personalizada',
+                price: 30.00,
+                shortDesc: 'Skin e modelo de arma personalizada exclusiva no servidor com visual único e destaque no baile.',
+                features: [
+                    'Skin e modelo exclusivo de arma no servidor',
+                    'Visual único personalizado ao seu estilo',
+                    'Destaque garantido nas ações e no baile',
+                    'Configuração dedicada vinculada à sua conta'
+                ],
+                fullDesc: 'Skin e modelo de arma personalizada exclusiva no servidor com visual único e destaque no baile.'
+            },
+            {
+                id: 'equipe',
+                category: 'staff',
+                categoryLabel: 'Cargos / Staff',
+                badge: 'Pacote Completo',
+                badgeColor: 'bg-emerald-500 text-darkBg',
+                icon: 'fa-solid fa-users-crown',
+                accentColor: 'text-emerald-400',
+                title: 'Equipe',
+                price: 100.00,
+                shortDesc: 'Pacote completo para criação/registro oficial da sua Equipe/Facção no Baile da Penha, com tag, base/área dedicada e benefícios exclusivos.',
+                features: [
+                    'Criação e registro oficial da sua Equipe/Facção',
+                    'Tag exclusiva para os membros no servidor e Discord',
+                    'Base / área dedicada no mapa do Baile da Penha',
+                    'Benefícios e estrutura exclusiva para o grupo'
+                ],
+                fullDesc: 'Pacote completo para criação/registro oficial da sua Equipe/Facção no Baile da Penha, com tag, base/área dedicada e benefícios exclusivos.'
+            }
+        ];
+
+        // Cupons disponíveis
+        const COUPONS = {
+            'PENHA10': 0.10,
+            'BAILE15': 0.15,
+            'VIP20': 0.20
+        };
+
+        // Estado da Aplicação
+        let currentCategory = 'todos';
+        let cart = [];
+        let activeCoupon = null;
+
+        // Formatar Moeda BRL
+        function formatBRL(value) {
+            return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        // Notificação Toast
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'border-emerald-500/40 bg-darkCard text-white',
+                info: 'border-neonBlue/40 bg-darkCard text-white',
+                error: 'border-neonRed/40 bg-darkCard text-white'
+            };
+            const icons = {
+                success: '<i class="fa-solid fa-circle-check text-emerald-400"></i>',
+                info: '<i class="fa-solid fa-circle-info text-neonBlue"></i>',
+                error: '<i class="fa-solid fa-circle-exclamation text-neonRed"></i>'
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-xl text-sm font-medium transition-all duration-300 translate-y-2 opacity-0 ${colors[type] || colors.success}`;
+            toast.innerHTML = `${icons[type] || icons.success}<span>${message}</span>`;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Renderizar Grade de Produtos
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const searchTerm = document.getElementById('search-input').value.toLowerCase().trim();
+
+            const filtered = PRODUCTS.filter(p => {
+                const matchCat = currentCategory === 'todos' || p.category === currentCategory;
+                const matchSearch = p.title.toLowerCase().includes(searchTerm) ||
+                                    p.shortDesc.toLowerCase().includes(searchTerm) ||
+                                    p.features.some(f => f.toLowerCase().includes(searchTerm));
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-16 rounded-3xl bg-darkCard border border-white/10">
+                        <i class="fa-solid fa-box-open text-4xl text-gray-500 mb-3"></i>
+                        <h3 class="font-display font-bold text-lg text-white">Nenhum item encontrado</h3>
+                        <p class="text-sm text-gray-400 mt-1">Tente limpar a busca ou selecionar outra categoria.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(product => `
+                <article class="group rounded-3xl bg-darkCard border border-white/10 hover:border-neonBlue/50 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                    <div>
+                        <!-- Topo Card: Ícone + Badge -->
+                        <div class="flex items-start justify-between gap-4 mb-5">
+                            <div class="w-14 h-14 rounded-2xl bg-darkSurface border border-white/10 flex items-center justify-center text-2xl ${product.accentColor} group-hover:scale-105 transition-transform">
+                                <i class="${product.icon}"></i>
+                            </div>
+                            <div class="text-right">
+                                <span class="px-3 py-1 rounded-full text-[11px] font-display font-extrabold uppercase tracking-wider ${product.badgeColor}">
+                                    ${product.badge}
+                                </span>
+                                <span class="block text-[11px] text-gray-400 font-semibold mt-1.5">${product.categoryLabel}</span>
+                            </div>
+                        </div>
+
+                        <!-- Título & Descrição -->
+                        <h3 class="font-display font-extrabold text-xl text-white group-hover:text-neonBlue transition-colors">
+                            ${product.title}
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1.5 leading-relaxed">
+                            ${product.shortDesc}
+                        </p>
+
+                        <!-- Lista de Características -->
+                        <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-gray-300 border-t border-white/5 pt-4">
+                            ${product.features.map(feat => `
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-check text-emerald-400 mt-1 text-xs"></i>
+                                    <span>${feat}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <!-- Preço & Botões -->
+                    <div class="mt-6 pt-4 border-t border-white/10">
+                        <div class="flex items-baseline justify-between mb-4">
+                            <span class="text-xs text-gray-400 uppercase font-semibold">Valor</span>
+                            <span class="font-display font-black text-2xl text-white">${formatBRL(product.price)}</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button onclick="openProductModal('${product.id}')"
+                                    class="py-3 px-3 rounded-xl bg-darkSurface hover:bg-white/10 border border-white/10 text-gray-200 font-semibold text-xs transition">
+                                Ver Detalhes
+                            </button>
+                            <button onclick="addToCart('${product.id}')"
+                                    class="py-3 px-3 rounded-xl bg-neonBlue hover:bg-blue-500 text-white font-display font-bold text-xs uppercase tracking-wider transition shadow-md">
+                                <i class="fa-solid fa-cart-plus mr-1"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Filtrar Categorias
+        function filterProducts(category) {
+            currentCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'filter-btn active px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-neonBlue text-white shadow-md';
+                } else {
+                    btn.className = 'filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-darkCard text-gray-300 hover:text-white border border-white/10';
+                }
+            });
+            renderProducts();
+        }
+
+        // Modal de Detalhes do Produto
+        function openProductModal(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const modal = document.getElementById('product-modal');
+            const body = document.getElementById('modal-body');
+
+            body.innerHTML = `
+                <div class="flex items-center gap-4 mb-5">
+                    <div class="w-16 h-16 rounded-2xl bg-darkSurface border border-white/10 flex items-center justify-center text-3xl ${product.accentColor}">
+                        <i class="${product.icon}"></i>
+                    </div>
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-display font-extrabold uppercase ${product.badgeColor}">
+                            ${product.badge}
+                        </span>
+                        <span class="text-xs text-gray-400 ml-2 font-semibold">${product.categoryLabel}</span>
+                        <h3 class="font-display font-black text-2xl text-white mt-1">${product.title}</h3>
+                    </div>
+                </div>
+
+                <p class="text-sm text-gray-300 leading-relaxed mb-5">
+                    ${product.fullDesc}
+                </p>
+
+                <div class="p-4 rounded-2xl bg-darkBg border border-white/10 mb-6">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Benefícios Inclusos</h4>
+                    <ul class="space-y-2 text-sm text-gray-200">
+                        ${product.features.map(f => `
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-circle-check text-vipGold text-xs"></i>
+                                <span>${f}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+
+                <div class="flex items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs text-gray-400 block">Investimento</span>
+                        <span class="font-display font-black text-2xl text-vipGold">${formatBRL(product.price)}</span>
+                    </div>
+                    <button onclick="addToCart('${product.id}'); closeProductModal();"
+                            class="px-6 py-3.5 rounded-xl bg-neonBlue hover:bg-blue-500 text-white font-display font-extrabold text-xs uppercase tracking-wider transition shadow-lg">
+                        <i class="fa-solid fa-cart-plus mr-1.5"></i> Adicionar ao Carrinho
+                    </button>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Gerenciamento do Carrinho
+        function addToCart(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`"${product.title}" adicionado ao carrinho!`);
+        }
+
+        function changeQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            updateCartUI();
+        }
+
+        function calculateTotals() {
+            const subtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+            const discountRate = activeCoupon ? COUPONS[activeCoupon] : 0;
+            const discount = subtotal * discountRate;
+            const total = Math.max(0, subtotal - discount);
+            return { subtotal, discount, total };
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+            document.getElementById('cart-badge').textContent = totalItems;
+
+            const container = document.getElementById('cart-items-container');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center text-gray-500 text-2xl mb-4">
+                            <i class="fa-solid fa-cart-arrow-down"></i>
+                        </div>
+                        <p class="font-display font-bold text-white">Seu carrinho está vazio</p>
+                        <p class="text-xs text-gray-400 mt-1 max-w-xs">Escolha planos VIP, veículos ou pacotes de dinheiro para começar.</p>
+                    </div>
+                `;
+                checkoutBtn.disabled = true;
+            } else {
+                checkoutBtn.disabled = false;
+                container.innerHTML = cart.map(item => `
+                    <div class="p-4 rounded-2xl bg-darkBg border border-white/10 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-11 h-11 rounded-xl bg-darkSurface flex items-center justify-center shrink-0 ${item.accentColor}">
+                                <i class="${item.icon}"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h4 class="font-bold text-sm text-white truncate">${item.title}</h4>
+                                <p class="text-xs text-vipGold font-semibold">${formatBRL(item.price)}</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 text-white text-xs font-bold">-</button>
+                            <span class="w-5 text-center text-xs font-bold text-white">${item.qty}</span>
+                            <button onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 text-white text-xs font-bold">+</button>
+                            <button onclick="removeFromCart('${item.id}')" aria-label="Remover item" class="ml-1 text-gray-500 hover:text-neonRed transition">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const { subtotal, discount, total } = calculateTotals();
+            document.getElementById('cart-subtotal').textContent = formatBRL(subtotal);
+            document.getElementById('cart-total').textContent = formatBRL(total);
+
+            const discountRow = document.getElementById('discount-row');
+            if (activeCoupon && discount > 0) {
+                discountRow.classList.remove('hidden');
+                discountRow.classList.add('flex');
+                document.getElementById('applied-coupon-name').textContent = activeCoupon;
+                document.getElementById('cart-discount').textContent = `- ${formatBRL(discount)}`;
+            } else {
+                discountRow.classList.add('hidden');
+                discountRow.classList.remove('flex');
+            }
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            if (open) {
+                drawer.classList.remove('hidden');
+            } else {
+                drawer.classList.add('hidden');
+            }
+        }
+
+        // Aplicar Cupom
+        function applyCoupon() {
+            const input = document.getElementById('coupon-input');
+            const feedback = document.getElementById('coupon-feedback');
+            const code = input.value.trim().toUpperCase();
+
+            feedback.classList.remove('hidden');
+
+            if (COUPONS[code]) {
+                activeCoupon = code;
+                const percent = Math.round(COUPONS[code] * 100);
+                feedback.className = 'text-xs mt-1.5 text-emerald-400 font-semibold';
+                feedback.textContent = `Cupom ${code} aplicado (${percent}% de desconto)!`;
+                updateCartUI();
+                showToast(`Cupom ${code} aplicado com sucesso!`);
+            } else {
+                activeCoupon = null;
+                feedback.className = 'text-xs mt-1.5 text-neonRed font-semibold';
+                feedback.textContent = 'Cupom inválido ou expirado. Tente PENHA10.';
+                updateCartUI();
+            }
+        }
+
+        function applyPromoShortcut() {
+            document.getElementById('coupon-input').value = 'PENHA10';
+            applyCoupon();
+            toggleCart(true);
+        }
+
+        // Sincronizar campo Nickname / ID entre o Carrinho Lateral e o Checkout
+        function syncPlayerIdentifier(value, fromCheckout = false) {
+            const cartInput = document.getElementById('cart-player-id');
+            const checkoutInput = document.getElementById('player-id');
+            if (fromCheckout && cartInput) {
+                cartInput.value = value;
+            } else if (!fromCheckout && checkoutInput) {
+                checkoutInput.value = value;
+            }
+        }
+
+        // Checkout Modal
+        function openCheckoutModal() {
+            if (cart.length === 0) return;
+
+            const cartIdentifier = document.getElementById('cart-player-id').value.trim();
+            if (cartIdentifier) {
+                document.getElementById('player-id').value = cartIdentifier;
+            }
+
+            toggleCart(false);
+
+            const { total } = calculateTotals();
+            const count = cart.reduce((acc, i) => acc + i.qty, 0);
+
+            document.getElementById('checkout-summary-items').textContent = `${count} ${count === 1 ? 'item selecionado' : 'itens selecionados'}`;
+            document.getElementById('checkout-summary-total').textContent = formatBRL(total);
+
+            document.getElementById('checkout-step-form').classList.remove('hidden');
+            document.getElementById('checkout-step-payment').classList.add('hidden');
+
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function processCheckout(event) {
+            event.preventDefault();
+
+            const playerId = document.getElementById('player-id').value.trim();
+            const playerName = document.getElementById('player-name').value.trim();
+            const playerNotes = document.getElementById('player-notes').value.trim();
+            const method = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+            const orderNum = Math.floor(100000 + Math.random() * 900000);
+            const { subtotal, discount, total } = calculateTotals();
+
+            document.getElementById('order-number').textContent = orderNum;
+            document.getElementById('pix-amount-label').textContent = formatBRL(total);
+
+            // Gerar código PIX simulado realista
+            const pixPayload = `00020126580014BR.GOV.BCB.PIX0136bailedapenha-oficial@loja.rp520400005303986540${total.toFixed(2)}5802BR5920BAILE DA PENHA LOJA6009RIO DE JA62070503***6304${orderNum.toString().slice(0, 4)}`;
+            document.getElementById('pix-code-input').value = pixPayload;
+
+            const pixBox = document.getElementById('pix-payment-box');
+            if (method === 'pix') {
+                pixBox.classList.remove('hidden');
+            } else {
+                pixBox.classList.add('hidden');
+            }
+
+            const itemsListText = cart.map(i => `• ${i.qty}x ${i.title} (${formatBRL(i.price * i.qty)})`).join('\n');
+            const receipt = [
+                `=== BAILE DA PENHA - LOJA OFICIAL ===`,
+                `Pedido: #${orderNum}`,
+                `Nickname / ID: ${playerId}`,
+                playerName ? `Nome no Servidor: ${playerName}` : null,
+                playerNotes ? `Observação: ${playerNotes}` : null,
+                `Pagamento: ${method === 'pix' ? 'PIX Instantâneo' : 'Ticket Discord'}`,
+                `-------------------------------------`,
+                itemsListText,
+                `-------------------------------------`,
+                `Subtotal: ${formatBRL(subtotal)}`,
+                activeCoupon ? `Cupom (${activeCoupon}): -${formatBRL(discount)}` : null,
+                `TOTAL: ${formatBRL(total)}`
+            ].filter(Boolean).join('\n');
+
+            document.getElementById('order-receipt-text').textContent = receipt;
+
+            document.getElementById('checkout-step-form').classList.add('hidden');
+            document.getElementById('checkout-step-payment').classList.remove('hidden');
+        }
+
+        function finishAndResetCart() {
+            cart = [];
+            activeCoupon = null;
+            document.getElementById('coupon-input').value = '';
+            document.getElementById('cart-player-id').value = '';
+            document.getElementById('coupon-feedback').classList.add('hidden');
+            updateCartUI();
+            closeCheckoutModal();
+            showToast('Pedido registrado! Envie o comprovante no Discord para liberação.');
+        }
+
+        // Utilitários de Cópia (compatível com iFrame)
+        function copyToClipboard(text, successMsg) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(successMsg, 'info');
+        }
+
+        function copyTextFromInput(inputId, msg) {
+            const el = document.getElementById(inputId);
+            copyToClipboard(el.value, msg);
+        }
+
+        function copyOrderSummary() {
+            const text = document.getElementById('order-receipt-text').textContent;
+            copyToClipboard(text, 'Resumo do pedido copiado!');
+        }
+
+        function copyServerIP() {
+            copyToClipboard('connect jogar.bailedapenha.com.br', 'IP do servidor copiado: connect jogar.bailedapenha.com.br');
+        }
+
+        // FAQ Accordion
+        function toggleFaq(button) {
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            answer.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // Menu Mobile
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            menu.classList.toggle('hidden');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
+```
